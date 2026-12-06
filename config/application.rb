@@ -21,7 +21,15 @@ module PainelBrasil
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # The site is in Brazilian Portuguese only; rails-i18n provides the number,
+    # date and currency formats. Timestamps are stored in UTC and shown in Brasília time.
+    config.i18n.default_locale = :"pt-BR"
+    config.i18n.available_locales = [ :"pt-BR" ]
+    config.time_zone = "Brasilia"
+
+    # Public repository, linked from "Ver o código" (ADR 0013).
+    config.x.source_code_url = "https://github.com/pbragamiranda/painel-brasil"
+
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
