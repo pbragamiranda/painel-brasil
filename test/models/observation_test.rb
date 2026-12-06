@@ -28,7 +28,7 @@ class ObservationTest < ActiveSupport::TestCase
                         period_start: Date.new(2024, 1, 1), value: 1)
 
     assert_raises(ActiveRecord::RecordNotUnique) do
-      Observation.insert_all([ { indicator_id: @indicator.id, territory_id: @territory.id,
+      Observation.insert_all!([ { indicator_id: @indicator.id, territory_id: @territory.id,
                                  breakdown: "total", period_start: Date.new(2024, 1, 1), value: 2 } ])
     end
   end
