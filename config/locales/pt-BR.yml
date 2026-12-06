@@ -1,0 +1,11 @@
+pt-BR:
+  site_name: "Painel Brasil"
+  layouts:
+    application:
+      license: "Código sob licença MIT"
+      source_code: "Ver o código"
+  home:
+    index:
+      title: "Painel Brasil"
+      lead: "Dados econômicos oficiais do Brasil, com contexto histórico e explicações em linguagem simples."
+      under_construction: "Site em construção."
