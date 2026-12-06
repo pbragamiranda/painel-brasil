@@ -2,7 +2,7 @@
 
 A Ruby on Rails site, in Portuguese, that collects **official Brazilian economic data**: national macroeconomic indicators, **regional economy** (states and municipalities) and **state public finances**. It presents them with historical context, plain-language explanations, maps and downloadable data.
 
-> Environment: Ruby 4.0.3, Rails 8.1.4. Personal project, built continuously in free time, with no deadlines. Open source from day 1.
+> Environment: Ruby 4.0.10, Rails 8.1.4. Personal project, built continuously in free time, with no deadlines. Open source from day 1.
 
 ---
 
