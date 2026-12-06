@@ -1,0 +1,13 @@
+# Site sections. Keys: slug, nome, descricao, posicao (see docs/architecture.md, Content layout).
+- slug: macro
+  nome: Macro nacional
+  descricao: Juros, inflação, atividade, câmbio e contas públicas do Brasil como um todo.
+  posicao: 1
+- slug: regional
+  nome: Regional
+  descricao: Emprego formal, PIB e população por estado e município.
+  posicao: 2
+- slug: fiscal
+  nome: Fiscal dos estados
+  descricao: Receitas, despesas, dívida e limites da LRF declarados por cada estado.
+  posicao: 3

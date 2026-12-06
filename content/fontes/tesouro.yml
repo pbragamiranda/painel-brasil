@@ -1,0 +1,9 @@
+slug: tesouro
+nome: Tesouro Nacional
+organizacao: Tesouro Nacional
+url: https://www.tesourotransparente.gov.br
+licenca: Open Data Commons Open Database License (ODbL)
+notas: >-
+  Licença conforme os metadados oficiais do Tesouro Transparente (CKAN), conjuntos
+  capag-municipios, api-extrato-entes e api-tabela-entes, consultados em 2026-12-06 em
+  https://www.tesourotransparente.gov.br/ckan/api/3/action/package_search?q=siconfi.
