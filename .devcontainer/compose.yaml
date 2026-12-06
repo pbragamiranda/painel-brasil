@@ -1,0 +1,44 @@
+# No top-level `name:` on purpose: each consumer picks a project name, e.g. the
+# factory runs one isolated stack per job with `docker compose -p job-0001 ...`.
+services:
+  rails-app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspaces/painel_brasil:cached
+      - bundle:/bundle
+    working_dir: /workspaces/painel_brasil
+    environment:
+      DB_HOST: postgres
+      SELENIUM_HOST: selenium
+    # Keep the container alive; commands run via `exec`.
+    command: sleep infinity
+    depends_on:
+      postgres:
+        condition: service_healthy
+      selenium:
+        condition: service_started
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  selenium:
+    image: selenium/standalone-chromium:latest
+    shm_size: 2gb
+
+volumes:
+  postgres-data:
+  bundle:
+    name: painel_brasil_bundle  # fixed name → shared across stacks
