@@ -35,10 +35,12 @@ Indicator        (slug, name, short_name, section_id, source_id,
                   territorial_levels [array], monetary [bool],
                   higher_is_better [bool|null], reference_lines [jsonb],
                   breakdowns [jsonb], importer_class, importer_config [jsonb],
-                  summary, body_md, last_imported_at, published)
+                  event_tags [array], summary, body_md,
+                  last_imported_at, published)
 
-Territory        (ibge_code [7-digit], name, slug, level [pais|regiao|uf|municipio],
-                  parent_id, uf_sigla)
+Territory        (ibge_code [7 digits municipio, 2 uf, 1 regiao/pais], name, slug,
+                  level [pais|regiao|uf|municipio], parent_id, uf_sigla)
+                  UNIQUE (level, ibge_code), UNIQUE (level, slug)
 
 Observation      (indicator_id, territory_id, period_start [date],
                   period_label, breakdown ["total" | "cnae:C" | "poder:executivo"],
@@ -63,6 +65,7 @@ ImportRun        (indicator_id/source_id, started_at, finished_at, status
 
 ```
 content/
+  secoes.yml         # the three sections: macro, regional, fiscal
   fontes/
     bcb.yml  ibge.yml  tesouro.yml  pdet.yml
   indicadores/
@@ -92,7 +95,36 @@ importer_config:
   serie: 432
 ```
 
-`bin/rails content:sync` loads the files into the DB. It runs on deploy (Kamal hook) and locally.
+`bin/rails content:sync` loads the files into the DB (`ContentSync`, `app/services/content_sync.rb`). It runs on deploy (Kamal hook) and locally; `bin/rails "content:sync[path]"` reads another content root.
+
+- Records are matched by `slug`, so ids are stable. Every mapped key is written on each run: a key removed from a file, or left empty, goes back to its default.
+- All-or-nothing: an invalid file aborts the run (exit status 1) with a message naming the file and the key, and nothing changes. A content root without `secoes.yml` (wrong path, `content/` missing) is invalid too, so it can't unpublish every indicator.
+- An indicator whose file is removed is unpublished (`published: false`), never deleted, so its observations stay. Sections and sources are never deleted.
+- `last_imported_at` belongs to the importers and is never written by the sync.
+
+Content file keys (Portuguese keys, English columns):
+
+| File / key | Column | Rule |
+|---|---|---|
+| `secoes.yml`: list of `slug`, `nome`, `descricao`, `posicao` | `sections.slug/name/description/position` | slug, nome, posicao required |
+| `fontes/<slug>.yml`: `slug`, `nome`, `organizacao`, `url`, `licenca`, `notas` | `sources.slug/name/organization/url/license/notes` | slug (= file name), nome, organizacao, url (`https://`) required |
+| `indicadores/<slug>.yml`: `slug` | `slug` | required, = file name |
+| `nome` / `nome_curto` | `name` / `short_name` | nome required; nome_curto defaults to nome |
+| `secao` / `fonte` | `section_id` / `source_id` | required; slug of an existing section / source |
+| `unidade` / `rotulo_unidade` | `unit` / `unit_label` | unidade required (short display, e.g. `"% a.a."`); rotulo optional (long label) |
+| `casas_decimais` | `decimals` | optional, integer ≥ 0, default 2 |
+| `frequencia` | `frequency` | required: `diaria`, `semanal`, `mensal`, `trimestral`, `anual` |
+| `monetario` | `monetary` | required boolean |
+| `niveis` | `territorial_levels` | required, non-empty subset of `pais`, `regiao`, `uf`, `municipio` |
+| `maior_melhor` | `higher_is_better` | optional `true` / `false` / absent (null) |
+| `linhas_referencia`, `desagregacoes` | `reference_lines`, `breakdowns` (jsonb) | optional, stored as given |
+| `eventos_tags` | `event_tags` (string array) | optional, default `[]` |
+| `importer`, `importer_config` | `importer_class`, `importer_config` (jsonb) | optional |
+| `resumo` | `summary` | optional |
+| `publicado` | `published` | optional, default `false` |
+| `indicadores/<slug>.md` | `body_md` | optional; whole file, unchanged |
+
+Unknown keys are ignored.
 
 ## Import architecture
 

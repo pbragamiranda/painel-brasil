@@ -4,7 +4,7 @@ Order of work, no dates ([ADR 0014](adr/0014-order-of-work.md)).
 
 ## Marco 0: Fundação
 - [x] `rails new` (Postgres, Tailwind), pt-BR locale and time zone, layout, GitHub repo (MIT), CI
-- [ ] Models and migrations (§4), `content:sync`, sources
+- [x] Models and migrations (§4), `content:sync`, sources
 - [ ] Territories from IBGE Localidades
 - [ ] `BaseImporter`, `BrNumberParser`, `ImportRun`, Solid Queue, Mission Control
 - [ ] Kamal deploy to Hetzner + Cloudflare + backups (deploy early, deploy often)

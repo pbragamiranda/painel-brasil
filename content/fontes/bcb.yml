@@ -1,0 +1,10 @@
+slug: bcb
+nome: BCB
+organizacao: Banco Central do Brasil
+url: https://dadosabertos.bcb.gov.br
+licenca: Open Data Commons Open Database License (ODbL)
+notas: >-
+  Licença conforme os metadados oficiais do Portal de Dados Abertos do BCB
+  (campo license_title da série SGS 432, consultado em 2026-12-06 em
+  https://dadosabertos.bcb.gov.br/api/3/action/package_search?q=sgs%20432).
+  Confirmar por série ao criar cada importador.

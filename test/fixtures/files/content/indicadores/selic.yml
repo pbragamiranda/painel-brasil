@@ -1,0 +1,13 @@
+slug: selic
+nome: Taxa Selic (meta)
+secao: macro
+fonte: bcb
+unidade: "% a.a."
+frequencia: diaria
+monetario: false
+niveis: [pais]
+eventos_tags: [juros, inflacao]
+importer: Bcb::SgsImporter
+importer_config:
+  serie: 432
+publicado: true

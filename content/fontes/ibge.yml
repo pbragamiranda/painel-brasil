@@ -1,0 +1,9 @@
+slug: ibge
+nome: IBGE
+organizacao: Instituto Brasileiro de Geografia e Estatística
+url: https://www.ibge.gov.br
+licenca: Open Data Commons Open Database License (ODbL)
+notas: >-
+  Licença confirmada pelo mantenedor do projeto em 2026-12-06. A página oficial de
+  termos de uso do IBGE recusou o acesso automatizado (HTTP 403) e não pôde ser
+  citada; incluir o link quando for consultada.
