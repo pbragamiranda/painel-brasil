@@ -68,4 +68,6 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  # Block real HTTP in tests: importers hit official APIs (BCB, IBGE, SICONFI, PDET); tests use fixtures.
+  gem "webmock"
 end
