@@ -9,3 +9,16 @@ pt-BR:
       title: "Painel Brasil"
       lead: "Dados econômicos oficiais do Brasil, com contexto histórico e explicações em linguagem simples."
       under_construction: "Site em construção."
+  content_sync:
+    summary: "content:sync: %{sections} seções, %{sources} fontes, %{indicators} indicadores (%{unpublished} despublicados)"
+    failed: "content:sync falhou, nada foi alterado. %{message}"
+    errors:
+      blank: "é obrigatório"
+      duplicate_slug: "slug repetido (%{slug})"
+      model_error: "%{message}"
+      not_a_hash: "o arquivo deve conter um mapa de chaves"
+      not_a_list: "deve ser uma lista"
+      not_boolean: "deve ser true ou false"
+      slug_mismatch: "slug %{slug} difere do nome do arquivo (%{expected})"
+      syntax: "YAML inválido (%{message})"
+      unknown_reference: "%{value} não existe"
