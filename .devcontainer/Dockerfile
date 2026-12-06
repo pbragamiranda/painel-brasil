@@ -2,7 +2,7 @@
 # software factory (plain `docker compose`), so everything lives here rather than
 # in devcontainer "features" (those only apply via the devcontainer CLI).
 # Keep RUBY_VERSION in sync with .ruby-version.
-ARG RUBY_VERSION=4.0.3
+ARG RUBY_VERSION=4.0.10
 FROM ghcr.io/rails/devcontainer/images/ruby:$RUBY_VERSION
 
 # libvips: Active Storage variants. postgresql-client: db:prepare / dbconsole.
