@@ -33,7 +33,7 @@ class ContentSync
     "resumo" => :summary, "publicado" => :published
   }.freeze
 
-  # Values used when an optional key is absent (other optional keys become nil).
+  # Values used when an optional key is absent or empty (other optional keys become nil).
   INDICATOR_DEFAULTS = { decimals: 2, event_tags: [], published: false }.freeze
 
   BOOLEAN_KEYS = %w[monetario maior_melhor publicado].freeze
@@ -49,6 +49,8 @@ class ContentSync
   end
 
   def call
+    check_root!
+
     ApplicationRecord.transaction(requires_new: true) do
       sections = sync_sections
       sources = sync_sources
@@ -62,10 +64,14 @@ class ContentSync
   private
     attr_reader :root
 
+    # A missing root (typo in the path, content/ not deployed) would otherwise
+    # look like "no indicators" and unpublish every one of them.
+    def check_root!
+      invalid!(root.join("secoes.yml"), nil, :missing_file, root: root.to_s) unless root.join("secoes.yml").file?
+    end
+
     def sync_sections
       path = root.join("secoes.yml")
-      return 0 unless path.file?
-
       entries = load_yaml(path)
       invalid!(path, nil, :not_a_list) unless entries.is_a?(Array)
 
@@ -113,7 +119,7 @@ class ContentSync
 
     def indicator_attributes(path, data)
       attributes = mapped(data, INDICATOR_KEYS.except("secao", "fonte"))
-      INDICATOR_DEFAULTS.each { |column, default| attributes[column] = default unless data.key?(key_for(INDICATOR_KEYS, column)) }
+      INDICATOR_DEFAULTS.each { |column, default| attributes[column] = default if attributes[column].nil? }
       attributes[:short_name] = data["nome"] if data["nome_curto"].nil?
       attributes[:section] = find_reference!(Section, path, data, "secao")
       attributes[:source] = find_reference!(Source, path, data, "fonte")

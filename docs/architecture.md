@@ -97,8 +97,8 @@ importer_config:
 
 `bin/rails content:sync` loads the files into the DB (`ContentSync`, `app/services/content_sync.rb`). It runs on deploy (Kamal hook) and locally; `bin/rails "content:sync[path]"` reads another content root.
 
-- Records are matched by `slug`, so ids are stable. Every mapped key is written on each run: a key removed from a file goes back to its default.
-- All-or-nothing: an invalid file aborts the run (exit status 1) with a message naming the file and the key, and nothing changes.
+- Records are matched by `slug`, so ids are stable. Every mapped key is written on each run: a key removed from a file, or left empty, goes back to its default.
+- All-or-nothing: an invalid file aborts the run (exit status 1) with a message naming the file and the key, and nothing changes. A content root without `secoes.yml` (wrong path, `content/` missing) is invalid too, so it can't unpublish every indicator.
 - An indicator whose file is removed is unpublished (`published: false`), never deleted, so its observations stay. Sections and sources are never deleted.
 - `last_imported_at` belongs to the importers and is never written by the sync.
 

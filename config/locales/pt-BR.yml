@@ -15,6 +15,7 @@ pt-BR:
     errors:
       blank: "é obrigatório"
       duplicate_slug: "slug repetido (%{slug})"
+      missing_file: "arquivo não encontrado (pasta %{root})"
       model_error: "%{message}"
       not_a_hash: "o arquivo deve conter um mapa de chaves"
       not_a_list: "deve ser uma lista"
