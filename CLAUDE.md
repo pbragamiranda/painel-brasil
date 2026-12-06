@@ -16,7 +16,7 @@ Official Brazilian economic data (macro, regional, state fiscal), in Portuguese,
 - Series codes in `docs/indicators.md` are starting points. Verify them against the source, and record what you learn in `docs/sources/`.
 
 ## Code and copy
-- UI text, routes and content in **Portuguese (pt-BR)**. Code, comments and commit messages in English. (pt-BR locale and the Brasília time zone are configured in Marco 0; until then don't hard-code formats.)
+- UI text, routes and content in **Portuguese (pt-BR)**. Code, comments and commit messages in English. The pt-BR locale (via `rails-i18n`) and the Brasília time zone are configured in `config/application.rb`. Copy goes in `config/locales/pt-BR.yml`, read with `t(...)`.
 - Format numbers, dates and currency with Rails/i18n helpers, never by hand.
 - Rails 8.1 defaults: Hotwire, importmap, Propshaft, Tailwind, Solid Queue/Cache/Cable. Charts are ECharts via Stimulus, as progressive enhancement over server-rendered tables.
 - Editorial content lives in `content/` (YAML + Markdown), loaded by `content:sync`. There's no admin UI.

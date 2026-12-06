@@ -3,7 +3,7 @@
 Order of work, no dates ([ADR 0014](adr/0014-order-of-work.md)).
 
 ## Marco 0: Fundação
-- [ ] `rails new` (Postgres, Tailwind), pt-BR locale and time zone, layout, GitHub repo (MIT), CI
+- [x] `rails new` (Postgres, Tailwind), pt-BR locale and time zone, layout, GitHub repo (MIT), CI
 - [ ] Models and migrations (§4), `content:sync`, sources
 - [ ] Territories from IBGE Localidades
 - [ ] `BaseImporter`, `BrNumberParser`, `ImportRun`, Solid Queue, Mission Control
